@@ -3,31 +3,280 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Info Kecemasan</title>
+  <title>Info Kecemasan Murid</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #f4f6f8; margin: 0; padding: 20px; }
-    .card { max-width: 440px; margin: auto; background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 6px 20px rgba(0,0,0,.08); }
-    .badge { display: inline-block; background: #fee2e2; color: #b91c1c; font-weight: 700; padding: 6px 12px; border-radius: 999px; font-size: 13px; }
-    h1 { margin: 12px 0 4px; font-size: 24px; }
-    p.sub { margin: 0 0 18px; color: #555; }
-    .row { margin: 10px 0; font-size: 15px; }
-    .btn { display: block; text-align: center; text-decoration: none; font-weight: 700; padding: 14px; border-radius: 12px; margin-top: 12px; }
-    .call { background: #dc2626; color: #fff; }
-    .wa { background: #16a34a; color: #fff; }
+    :root {
+      --bg-blue: #38BDF8;
+      --navy-dark: #1E293B;
+      --red-bright: #EF4444;
+      --yellow-bright: #FACC15;
+      --green-wa: #15803D;
+      --border-dark: #1E293B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Comic Sans MS', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #38BDF8 radial-gradient(circle at 20% 20%, #FDE047 0%, transparent 40%),
+                  radial-gradient(circle at 80% 80%, #EF4444 0%, transparent 40%);
+      color: var(--navy-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 16px;
+      overflow-x: hidden;
+    }
+
+    /* Doodle background effects */
+    body::before {
+      content: "✏️ 🎒 📚 ✨ 🎵 ⭐ 🚌 🎈";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0; left: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      align-content: space-around;
+      opacity: 0.15;
+      font-size: 24px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 420px;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Header & Mascot */
+    .header-box {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .nfc-mascot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #EF4444;
+      border: 4px solid var(--border-dark);
+      border-radius: 50%;
+      width: 84px;
+      height: 84px;
+      box-shadow: 0 6px 0 var(--border-dark);
+      position: relative;
+    }
+    .nfc-mascot::after {
+      content: "📶";
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      font-size: 22px;
+    }
+
+    .kids-row {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-top: -10px;
+      margin-bottom: 8px;
+    }
+    .kid-emoji {
+      font-size: 44px;
+      filter: drop-shadow(0 4px 0 rgba(0,0,0,0.15));
+    }
+
+    .main-title {
+      background: #FFFFFF;
+      border: 4px solid var(--border-dark);
+      padding: 10px 20px;
+      border-radius: 20px;
+      box-shadow: 0 6px 0 var(--border-dark);
+      transform: rotate(-1deg);
+    }
+    .main-title h1 {
+      font-size: 22px;
+      color: #EF4444;
+      font-weight: 900;
+      text-transform: uppercase;
+      text-shadow: 2px 2px 0 #FACC15;
+      letter-spacing: 1px;
+    }
+    .main-title span {
+      display: block;
+      font-size: 16px;
+      color: var(--navy-dark);
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* Cards */
+    .card-container {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      border: 4px solid var(--border-dark);
+      border-radius: 28px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 8px 0 var(--border-dark);
+      position: relative;
+    }
+
+    .card-ibu {
+      background: #FFF1F2; /* Pink / soft red */
+    }
+    .card-ayah {
+      background: #EFF6FF; /* Soft blue */
+    }
+
+    .avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .avatar {
+      font-size: 48px;
+      background: #FFFFFF;
+      border: 3px solid var(--border-dark);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 0 var(--border-dark);
+    }
+    .card-title {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--navy-dark);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .btn {
+      flex: 1;
+      text-decoration: none;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 14px 10px;
+      border-radius: 999px;
+      border: 3px solid var(--border-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease;
+    }
+    .btn:active {
+      transform: translateY(4px);
+    }
+
+    .btn-tel {
+      background-color: var(--navy-dark);
+      box-shadow: 0 4px 0 #0F172A;
+    }
+    .btn-wa {
+      background-color: var(--green-wa);
+      box-shadow: 0 4px 0 #14532D;
+    }
+
+    /* Footer Banner */
+    .banner-footer {
+      background: #FACC15;
+      border: 4px solid var(--border-dark);
+      border-radius: 20px;
+      padding: 12px 18px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 6px 0 var(--border-dark);
+      margin-top: 6px;
+    }
+    .banner-footer p {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--navy-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <span class="badge">EMERGENCY CONTACT</span>
-    <h1>MUHAMMAD FARHAN AKMAL</h1>
-    <p class="sub">Jenis Darah: <strong>[TUKAR: O+ / A+]</strong> · Alahan: <strong>[TUKAR: Tiada / Penicillin]</strong></p>
+  <div class="wrapper">
+    <!-- Header Area -->
+    <div class="header-box">
+      <div class="kids-row">
+        <span class="kid-emoji">👦</span>
+        <div class="nfc-mascot">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 15a5 5 0 1 1 5-5 5 5 0 0 1-5 5z" />
+            <path d="M12 9a3 3 0 1 0 3 3 3 3 0 0 0-3-3z" />
+          </svg>
+        </div>
+        <span class="kid-emoji">👧</span>
+      </div>
+      <div class="main-title">
+        <h1>INFO KECEMASAN</h1>
+        <span>⭐ FARHAN ⭐</span>
+      </div>
+    </div>
 
-    <div class="row"><strong>Waris Utama:</strong> AHMAD ASRAF AHMAD YUSRI</div>
-    <div class="row"><strong>Alamat:</strong> [TUKAR ALAMAT RUMAH]</div>
-    <div class="row"><strong>Catatan:</strong> [TUKAR CATATAN RINGKAS]</div>
+    <!-- Cards Section -->
+    <div class="card-container">
+      <!-- Ibu Card -->
+      <div class="card card-ibu">
+        <div class="avatar-row">
+          <div class="avatar">🧕</div>
+          <h2 class="card-title">Ibu</h2>
+        </div>
+        <div class="btn-group">
+          <a href="tel:+60122687222" class="btn btn-tel">📞 Telefon</a>
+          <a href="https://wa.me/60122687222" class="btn btn-wa" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+        </div>
+      </div>
 
-    <a class="btn call" href="tel:+60192787222">📞 Call Waris Sekarang</a>
-    <a class="btn wa" href="https://wa.me/60192787222">💬 WhatsApp Waris</a>
+      <!-- Ayah Card -->
+      <div class="card card-ayah">
+        <div class="avatar-row">
+          <div class="avatar">👨‍💼</div>
+          <h2 class="card-title">Ayah</h2>
+        </div>
+        <div class="btn-group">
+          <a href="tel:+60192787222" class="btn btn-tel">📞 Telefon</a>
+          <a href="https://wa.me/60192787222" class="btn btn-wa" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Banner -->
+    <div class="banner-footer">
+      <p>👇 TAP KAD UNTUK HUBUNGI IBU/AYAH 👇</p>
+    </div>
   </div>
 </body>
 </html>
